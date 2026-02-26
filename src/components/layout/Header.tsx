@@ -53,6 +53,9 @@ export default function Header() {
             {locale === 'en' ? 'ES' : 'EN'}
           </button>
 
+          <Link href="/admin/properties" className="px-3 py-1 font-bold rounded-md transition-all duration-200 hover:bg-gray-100 hover:text-blue-500 hover:shadow-md text-xs">
+            Admin
+          </Link>
           <Link href="/admin/login">
             <FaUserCircle size={22} className="text-gray-600 hover:text-blue-500" />
           </Link>
