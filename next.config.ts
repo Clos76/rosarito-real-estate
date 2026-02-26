@@ -35,7 +35,7 @@ const nextConfig: NextConfig = {
               img-src 'self' data: blob: https://firebasestorage.googleapis.com https://rosaritoresorts.com https://maps.googleapis.com https://maps.gstatic.com;
               font-src 'self' https://fonts.gstatic.com;
               connect-src 'self' https://firebasestorage.googleapis.com https://*.firebaseio.com https://*.googleapis.com https://www.google-analytics.com https://analytics.google.com;
-              frame-src 'self' https://maps.googleapis.com;
+              frame-src 'self' https://maps.googleapis.com https://*.firebaseapp.com https://accounts.google.com;
               frame-ancestors 'self';
               object-src 'none';
               base-uri 'self';
@@ -44,8 +44,6 @@ const nextConfig: NextConfig = {
               worker-src 'self' blob:;
               child-src 'self' blob:;
               media-src 'self' blob: data:;
-              prefetch-src 'self';
-              navigate-to 'self' https:;
               report-uri /api/csp-report;
               upgrade-insecure-requests;
               block-all-mixed-content;
@@ -57,7 +55,7 @@ const nextConfig: NextConfig = {
           {
             key: "Permissions-Policy",
             value:
-              "accelerometer=(), ambient-light-sensor=(), autoplay=(), battery=(), camera=(), cross-origin-isolated=(), display-capture=(), document-domain=(), encrypted-media=(), execution-while-not-rendered=(), execution-while-out-of-viewport=(), fullscreen=(), geolocation=(self), gyroscope=(), keyboard-map=(), magnetometer=(), microphone=(), midi=(), navigation-override=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), sync-xhr=(), usb=(), web-share=(), xr-spatial-tracking=()",
+              "accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(self), gyroscope=(), keyboard-map=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), usb=(), web-share=(), xr-spatial-tracking=()",
           },
           { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
           { key: "Cache-Control", value: "no-cache, no-store, must-revalidate, max-age=0, private" },
@@ -107,7 +105,7 @@ const nextConfig: NextConfig = {
 
   reactStrictMode: true,
   poweredByHeader: false,
-  serverExternalPackages: ["@prisma/client"],
+  serverExternalPackages: ["@prisma/client", "firebase"],
 
   experimental: {
     optimizePackageImports: ["lucide-react"],

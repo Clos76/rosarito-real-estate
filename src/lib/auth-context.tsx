@@ -1,59 +1,59 @@
-// lib/auth-context.tsx
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
-import { User, onAuthStateChanged, signOut } from "firebase/auth";
-import { auth } from "@/lib/firebase";
+import type { User } from "firebase/auth";
 
-interface AuthContextType {
+interface AuthContextProps {
   user: User | null;
   loading: boolean;
   logout: () => Promise<void>;
 }
 
-const AuthContext = createContext<AuthContextType>({
+const AuthContext = createContext<AuthContextProps>({
   user: null,
-  loading: true,
+  loading: false,
   logout: async () => {},
 });
 
-export const useAuth = () => {
-  return useContext(AuthContext);
-  
-};
-
-
-
-export function AuthProvider({ children }: { children: React.ReactNode }) {
+export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
+  // Start as false so server and client render the same HTML (no hydration mismatch).
+  // useEffect (client-only) will set loading: true while Firebase checks auth state.
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      setUser(user);
-      setLoading(false);
+    // Dynamic import keeps firebase/auth out of the SSR bundle entirely.
+    let unsubscribe: () => void;
+
+    setLoading(true);
+
+    import("firebase/auth").then(({ onAuthStateChanged, getAuth }) => {
+      import("./firebase").then(({ app }) => {
+        const auth = getAuth(app);
+        unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
+          setUser(firebaseUser);
+          setLoading(false);
+        });
+      });
     });
 
-    return unsubscribe;
+    return () => {
+      if (unsubscribe) unsubscribe();
+    };
   }, []);
 
   const logout = async () => {
-    try {
-      await signOut(auth);
-    } catch (error) {
-      console.error("Error signing out:", error);
-    }
-  };
-
-  const value = {
-    user,
-    loading,
-    logout,
+    const { signOut, getAuth } = await import("firebase/auth");
+    const { app } = await import("./firebase");
+    await signOut(getAuth(app));
+    setUser(null);
   };
 
   return (
-    <AuthContext.Provider value={value}>
+    <AuthContext.Provider value={{ user, loading, logout }}>
       {children}
     </AuthContext.Provider>
   );
-}
+};
+
+export const useAuth = () => useContext(AuthContext);

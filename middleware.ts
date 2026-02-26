@@ -48,12 +48,12 @@ export function middleware(request: NextRequest) {
   // Enhanced CSP with nonce and temporary unsafe-inline (remove once refactored)
   const cspHeader = `
     default-src 'self';
-    script-src 'self' 'unsafe-inline' 'nonce-${nonce}' https://www.googletagmanager.com https://www.google-analytics.com https://maps.googleapis.com https://cdnjs.cloudflare.com;
+    script-src 'self' 'unsafe-inline' 'nonce-${nonce}' https://www.googletagmanager.com https://www.google-analytics.com https://maps.googleapis.com https://cdnjs.cloudflare.com https://apis.google.com;
     style-src 'self' 'unsafe-inline' 'nonce-${nonce}' https://fonts.googleapis.com;
     img-src 'self' data: blob: https://firebasestorage.googleapis.com https://rosaritoresorts.com https://maps.googleapis.com https://maps.gstatic.com;
     font-src 'self' https://fonts.gstatic.com;
     connect-src 'self' https://firebasestorage.googleapis.com https://*.firebaseio.com https://*.googleapis.com https://www.google-analytics.com https://analytics.google.com;
-    frame-src 'self' https://maps.googleapis.com;
+    frame-src 'self' https://maps.googleapis.com https://*.firebaseapp.com https://accounts.google.com;
     frame-ancestors 'self';
     object-src 'none';
     base-uri 'self';
@@ -62,8 +62,6 @@ export function middleware(request: NextRequest) {
     worker-src 'self' blob:;
     child-src 'self' blob:;
     media-src 'self' blob: data:;
-    prefetch-src 'self';
-    navigate-to 'self' https:;
     report-uri /api/csp-report;
     upgrade-insecure-requests;
     block-all-mixed-content;

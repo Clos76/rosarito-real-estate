@@ -1,9 +1,16 @@
 // lib/admin-functions.ts
-import { getFunctions, httpsCallable } from 'firebase/functions';
-import type { User } from 'firebase/auth';
+import { httpsCallable } from 'firebase/functions';
+import { functions } from './firebase';
 
-// Initialize functions
-const functions = getFunctions();
+// User type stub (auth is disabled for testing)
+type User = {
+  uid: string;
+  email: string | null;
+  displayName?: string | null;
+  emailVerified: boolean;
+  metadata: { creationTime?: string; lastSignInTime?: string };
+  getIdTokenResult: () => Promise<{ claims: Record<string, unknown> }>;
+};
 
 // Create callable function references
 const setAdminClaimFn = httpsCallable(functions, 'setAdminClaim');

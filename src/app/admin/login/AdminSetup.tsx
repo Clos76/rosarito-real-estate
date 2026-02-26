@@ -1,8 +1,7 @@
+"use client";
 import { useState } from "react";
 import { useAuth } from "@/lib/auth-context";
-import { makeUserAdmin, getCurrentUserInfo } from "@/lib/admin-functions";
-import { UserInfo } from "@/lib/admin-functions";
-import type { User } from "firebase/auth"; // <-- Import Firebase User type
+import { makeUserAdmin, getCurrentUserInfo, UserInfo } from "@/lib/admin-functions";
 
 export default function AdminSetup() {
   const { user } = useAuth();
@@ -11,13 +10,12 @@ export default function AdminSetup() {
   const [userInfo, setUserInfo] = useState<UserInfo | null>(null);
 
   const handleMakeAdmin = async () => {
-    if (!user) return; // early return if no user
-    const currentUser: User = user; // assert non-null type
+    if (!user) return;
 
     setLoading(true);
     setMessage("");
     try {
-      const result = await makeUserAdmin(currentUser.uid);
+      const result = await makeUserAdmin(user.uid);
       setMessage(`Success! ${result.message} Please refresh the page to see changes.`);
     } catch (error: unknown) {
       let errorMessage = "Failed to set admin claim";
@@ -38,12 +36,11 @@ export default function AdminSetup() {
 
   const handleGetUserInfo = async () => {
     if (!user) return;
-    const currentUser: User = user; // assert non-null type
 
     setLoading(true);
     setMessage("");
     try {
-      const info = await getCurrentUserInfo(currentUser);
+      const info = await getCurrentUserInfo(user);
       setUserInfo(info);
       setMessage("User info loaded successfully");
     } catch (error: unknown) {

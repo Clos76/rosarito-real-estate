@@ -30,8 +30,11 @@ export default function Header() {
 
         {/* Desktop Navigation */}
         <div className="hidden md:flex items-center space-x-4 text-sm">
-          <Link href="/#" className="px-3 py-1 font-bold rounded-md transition-all duration-200 hover:bg-gray-100 hover:text-blue-500 hover:shadow-md">
+          <Link href="/buy" className="px-3 py-1 font-bold rounded-md transition-all duration-200 hover:bg-gray-100 hover:text-blue-500 hover:shadow-md">
             Buy
+          </Link>
+          <Link href="/invest" className="px-3 py-1 font-bold rounded-md transition-all duration-200 hover:bg-gray-100 hover:text-blue-500 hover:shadow-md">
+            Invest
           </Link>
           <Link href="/#" className="px-3 py-1 font-bold rounded-md transition-all duration-200 hover:bg-gray-100 hover:text-blue-500 hover:shadow-md">
             Rent
@@ -82,15 +85,22 @@ export default function Header() {
       {isMenuOpen && (
         <div className="md:hidden absolute left-0 right-0  backdrop-blur-sm z-50 border-t border-white/20">
           <div className="flex flex-col px-6 space-y-3">
-            <Link 
-              href="/buy" 
+            <Link
+              href="/buy"
               onClick={closeMenu}
               className="text-white hover:text-blue-300 px-3 rounded-md transition-colors font-medium"
             >
               Buy
             </Link>
-            <Link 
-              href="/rent" 
+            <Link
+              href="/invest"
+              onClick={closeMenu}
+              className="text-white hover:text-blue-300 px-3 rounded-md transition-colors font-medium"
+            >
+              Invest
+            </Link>
+            <Link
+              href="/rent"
               onClick={closeMenu}
               className="text-white hover:text-blue-300 px-3 rounded-md transition-colors font-medium"
             >

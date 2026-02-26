@@ -1,4 +1,12 @@
-import { Timestamp } from "firebase-admin/firestore";
+// Structurally compatible with both firebase-admin/firestore and firebase/firestore Timestamps.
+// Using a neutral interface avoids bundling firebase-admin into client components.
+interface Timestamp {
+  toMillis(): number;
+  seconds: number;
+  nanoseconds: number;
+  toDate(): Date;
+}
+
 // Enhanced Property interface with all new fields
 export interface Property {
   id: string;
